@@ -295,3 +295,39 @@ yesBtn.addEventListener("click", () => {
     questionScreen.classList.add("hidden");
     success.classList.remove("hidden");
 });
+    // 💙 Uçan kalpler
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.innerHTML = "💙";
+
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "9999";
+    heart.style.transition = "transform 4s linear, opacity 4s linear";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.style.transform =
+            "translateY(-" + (window.innerHeight + 200) + "px)";
+        heart.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+// Evet'e basınca 50 kalp oluştur
+yesBtn.addEventListener("click", () => {
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+});</script>
+
+</body>
+</html>
