@@ -246,3 +246,52 @@ MÜKEMMEL BİR GÜNÜMÜZ OLACAK AŞKIM
 </div>
 
 <script>
+const welcome = document.getElementById("welcome");
+const videoScreen = document.getElementById("videoScreen");
+const questionScreen = document.getElementById("questionScreen");
+const success = document.getElementById("success");
+
+const startBtn = document.getElementById("startBtn");
+const video = document.getElementById("video");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// Hediyeyi Aç
+startBtn.addEventListener("click", () => {
+    welcome.classList.add("hidden");
+    videoScreen.classList.remove("hidden");
+
+    video.play().catch(() => {});
+});
+
+// Video bitince teklif ekranı
+video.addEventListener("ended", () => {
+    videoScreen.classList.add("hidden");
+    questionScreen.classList.remove("hidden");
+
+    noBtn.style.left = "55%";
+    noBtn.style.top = "75%";
+});
+
+// Kaçan Hayır butonu
+function kac() {
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 70);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", kac);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    kac();
+});
+
+// Evet butonu
+yesBtn.addEventListener("click", () => {
+    questionScreen.classList.add("hidden");
+    success.classList.remove("hidden");
+});
